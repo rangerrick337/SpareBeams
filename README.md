@@ -41,7 +41,9 @@ open build/SpareBeams.app
 
 The script builds both CPU architectures locally and signs the app with an ad hoc signature. It doesn't install anything or change system settings.
 
-## Or spend an afternoon saving $20, like I did
+## Or spend 10 minutes saving $20, like I did
+
+The first version took under 10 minutes. It also lit up the screen I was using for the meeting. Then I started having opinions about shades of white.
 
 Here's a prompt to give your AI of choice.
 
