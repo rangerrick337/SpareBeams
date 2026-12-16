@@ -30,10 +30,11 @@ bright=glow[:,:,None]*np.array([125,70,18])
 @lru_cache(40)
 def bg(i):
     return Image.fromarray((base+bright*i/32).astype('uint8'))
-def face(t,light):
+def face(im,t,light,warm):
     x=640+round(4*math.sin(t*2)); y=465+round(2*math.sin(t*3))
-    # Keep the portrait palette fixed. Light falls on the wall behind it.
-    skin='#b96d51'; hair='#2a1828'
+    # Same complexion throughout. Reflected light adds a small warm tint.
+    skin=tuple(round(c+light*warm*delta) for c,delta in zip(mix('#b96d51','#c07455',light),(5,3,-3)))
+    hair='#2a1828'
     box(495,383,290,175,8,mix('#46405e','#70618c',light))
     for u in [513,730]:
         box(u,397,36,48,4,'#9f8bbb');box(u+4,401,28,40,1,'#47385e')
@@ -43,13 +44,26 @@ def face(t,light):
     oval(x,y-13,54,55,hair)
     for a in [-1,1]:oval(x+45*a,y+5,9,13,skin)
     oval(x,y,45,53,skin)
+    # A curved side shadow, brow shade and a small cast shadow under the chin.
+    # The panels fill these in without changing the whole face's exposure.
+    if light<1:
+        yy,xx=np.mgrid[-54:66,-55:56]
+        side=np.clip((xx-19+0.009*(yy+9)**2)/12,0,1)
+        brow=np.clip((-yy-19+4*np.cos(xx/9))/10,0,1)
+        chin=np.clip((60-yy)/5,0,1)*(yy>46)*((xx/45)**2+(yy/53)**2>1)
+        shadow=np.maximum.reduce([side*.25,brow*.21,chin*.29])*(1-light)
+        region=(x-55,y-54,x+56,y+66)
+        pixels=np.array(im.crop(region))
+        mask=(pixels==skin).all(axis=2)
+        pixels[mask]=np.rint(pixels[mask]+shadow[mask,None]*(np.array([53,27,58])-pixels[mask]))
+        im.paste(Image.fromarray(pixels),region)
     for ax,ay,r in [(-37,-37,17),(-21,-48,19),(0,-50,17),(17,-53,15),(32,-46,14),(43,-33,10)]:oval(x+ax,y+ay,r,r,hair)
     for a in [-1,1]:
         ex=x+19*a
         line([(ex-7,y-12),(ex+1,y-15),(ex+7,y-13)],hair,3)
         oval(ex,y,4,1 if t%3.7<.14 else 6,hair)
         if t%3.7>.14:oval(ex+1,y-2,1+light,1+light,cream)
-        oval(ex+a*10,y+12,8,4,'#b05648')
+        oval(ex+a*10,y+12,8,4,mix('#935047' if a>0 else '#ae5648','#b85b4a',light))
     line([(x,y+1),(x-4,y+11),(x+2,y+12)],'#853e34',2)
     d.arc((x-14,y+10,x+14,y+31),15,165,hair,3)
     box(598,533,84,21,10,ink)
@@ -79,7 +93,7 @@ def frame(t):
             for j in range(3): oval(x+25+12*j,y+26,3,3,mix(['#e47676',gold,'#86d8bf'][j],'#fff5df',u))
             for j in range(5 if i==1 else 11):
                 box(x+25,y+48+j*22,(w-55)*(.5+.45*abs(math.sin(j*7+i))),7,3,mix('#645880','#fff5df',u))
-    face(t,light)
+    face(im,t,light,warm)
     # Desk objects
     box(547,588,186,16,5,'#b2a7b8')
     for j in range(12):box(554+j*14,590,10,5,2,'#6e627c')
