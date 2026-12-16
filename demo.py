@@ -32,12 +32,13 @@ def bg(i):
     return Image.fromarray((base+bright*i/32).astype('uint8'))
 def face(t,light):
     x=640+round(4*math.sin(t*2)); y=465+round(2*math.sin(t*3))
-    skin=mix('#995d56','#ffb680',light); hair='#2a1828'
-    box(495,383,290,175,8,mix('#39334f','#78619c',light))
+    # Keep the portrait palette fixed. Light falls on the wall behind it.
+    skin='#b96d51'; hair='#2a1828'
+    box(495,383,290,175,8,mix('#46405e','#70618c',light))
     for u in [513,730]:
         box(u,397,36,48,4,'#9f8bbb');box(u+4,401,28,40,1,'#47385e')
         oval(u+18,417,10,10,'#dbab89')
-    oval(x,y+82,90,32,mix('#365976','#448e99',light))
+    oval(x,y+82,90,32,'#398597')
     box(x-19,y+20,38,44,14,skin)
     oval(x,y-13,54,55,hair)
     for a in [-1,1]:oval(x+45*a,y+5,9,13,skin)
@@ -47,9 +48,9 @@ def face(t,light):
         ex=x+19*a
         line([(ex-7,y-12),(ex+1,y-15),(ex+7,y-13)],hair,3)
         oval(ex,y,4,1 if t%3.7<.14 else 6,hair)
-        if t%3.7>.14:oval(ex+1,y-2,1,1,cream)
-        oval(ex+a*10,y+12,8,4,mix('#a4615e','#fd946d',light))
-    line([(x,y+1),(x-4,y+11),(x+2,y+12)],'#a45949',2)
+        if t%3.7>.14:oval(ex+1,y-2,1+light,1+light,cream)
+        oval(ex+a*10,y+12,8,4,'#b05648')
+    line([(x,y+1),(x-4,y+11),(x+2,y+12)],'#853e34',2)
     d.arc((x-14,y+10,x+14,y+31),15,165,hair,3)
     box(598,533,84,21,10,ink)
     for i in range(3):oval(616+i*24,543,6,6,'#ff715f' if i==2 else cream)
