@@ -10,7 +10,7 @@ Then I added a slider. We're dangerously close to a product.
 
 ![SpareBeams turns three monitors into soft lights around a video call.](SpareBeams.gif)
 
-[Watch the 20-second demo](https://github.com/rangerrick337/SpareBeams/releases/download/v1.0.0/SpareBeams.mp4) · [Animation source](demo.py)
+[Watch the 20-second demo](https://github.com/rangerrick337/SpareBeams/releases/download/v1.0.0/SpareBeams-demo.mp4) · [Animation source](demo.py)
 
 ## Get it
 

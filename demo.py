@@ -61,7 +61,7 @@ def frame(t):
     global d
     def at(a,b=.45):return ease((t-a)/b)
     def pulse(a):return (t-a)*3 if 0<t-a<.32 else 0
-    light=at(5.25,.65); warm=at(7.45,1.15)-.69*at(8.85,.95)
+    light=at(5.25,.65); warm=at(6.55,1.15)-.69*at(8.2,.95)
     im=bg(round(32*light)).copy();d=ImageDraw.Draw(im)
     for x,y,r in [(134,285,10),(1112,386,15),(1034,191,8),(199,476,6),(393,179,12),(871,164,6)]:
         star(x,y,r*(.82+.18*math.sin(3*t+x)),mix('#504469',gold,light))
@@ -74,7 +74,7 @@ def frame(t):
         u=at(5.23+i*.13,.34)
         col=mix('#fff5df','#ffb96f',warm)
         box(x+10,y+10,w-20,h-20,7,mix('#29273e','#%02x%02x%02x'%col,u))
-        if u<1:
+        if u<1 and not (i==1 and 2.65<t<5.6):
             for j in range(3): oval(x+25+12*j,y+26,3,3,mix(['#e47676',gold,'#86d8bf'][j],'#fff5df',u))
             for j in range(5 if i==1 else 11):
                 box(x+25,y+48+j*22,(w-55)*(.5+.45*abs(math.sin(j*7+i))),7,3,mix('#645880','#fff5df',u))
@@ -90,15 +90,17 @@ def frame(t):
     box(166,555,60,49,10,'#cd7158');box(161,553,70,10,4,'#ffae77')
     if 2.65<t<5.6:
         box(509,177,262,181,14,ink,'#736783',2)
+        txt(531,196,'Light up these displays',14,'#9d90b8',2,'lm')
         for j,s in enumerate(['Left','Top','Right','Main display']):
-            yy=196+j*30;box(531,yy-8,16,16,4,violet if j<3 else '#494257')
+            yy=222+j*24;box(531,yy-8,16,16,4,violet if j<3 else '#494257')
             if j<3:line([(534,yy),(539,yy+4),(545,yy-4)],ink,2)
             txt(561,yy,s,16,cream,2,'lm')
-        box(525,308,230,37,9,gold);txt(640,327,'Turn Lights On',17,ink)
-        cursor(725-38*at(3.15,1.7),250+76*at(3.15,1.7),pulse(5.2))
-    if 6.3<t<10.7:
+        box(525,310,230,35,9,gold);txt(640,328,'Turn Lights On',17,ink)
+        cursor(735-19*at(3.4,1.5),236+96*at(3.4,1.5),pulse(5.2))
+    if 5.75<t<10.7:
         box(510,212,260,110,16,ink)
         txt(640,243,str(round((6200-1900*warm)/50)*50)+'K',28,cream)
+        txt(534,245,'Warm',13,'#ffb36b',2,'lm');txt(746,245,'Cool',13,'#cfc8e6',2,'rm')
         for j in range(213):line([(534+j,279),(534+j,286)],mix('#ff9947','#fffef5',j/212),1)
         xx=534+212*(3500-1900*warm)/3800
         oval(xx,282,11,11,'white');oval(xx,282,7,7,'#8472cc')
@@ -113,7 +115,7 @@ def frame(t):
             box(x+42,yy-8,83,6,3,'#4a405f');box(x+42,yy+4,100,5,2,'#c4bfd4')
         if t>13:cursor(382-48*at(13.3,1.3),409+126*at(13.3,1.3),pulse(14.75))
     if 14.95<=t<15.4:cursor(334,535,0)
-    captions=[(0,'I spent the lighting budget on monitors.'),(2.5,'So I turned them into lights.'),(4.15,'Pick your spare screens.'),(7.05,'Dial in the warmth.'),(10.65,'Need your inbox?   Cmd + Tab'),(13.2,'Click the light to bring it forward.'),(16.4,'SpareBeams')]
+    captions=[(0,'I spent the lighting budget on monitors.'),(2.5,'So I turned them into lights.'),(3.75,'Pick your spare screens.'),(5.85,'Dial in the warmth.'),(10.65,'Need your inbox?   Cmd + Tab'),(13.2,'Click the light to bring it forward.'),(16.4,'SpareBeams')]
     start,s=next((a,b) for a,b in reversed(captions) if t>=a)
     txt(640,87+round(12*(1-at(start,.28))),s,63 if start==16.4 else 48,cream)
     if t>=16.4:
