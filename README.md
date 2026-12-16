@@ -10,13 +10,13 @@ Then I added a slider. We're dangerously close to a product.
 
 ## Get it
 
-Requires macOS 13 Ventura or later on Apple silicon or Intel. [Download the source](https://github.com/rangerrick337/SpareBeams/archive/refs/heads/main.zip) and follow the [build instructions](#build-it-yourself). Look for the lightbulb in your menu bar.
+**Source only (no prebuilt `.app` or `.dmg`).** Requires macOS 13 Ventura or later on Apple silicon or Intel. [Download the source](https://github.com/rangerrick337/SpareBeams/archive/refs/heads/main.zip) and follow the [build instructions](#build-it-yourself). Once it's running, look for the lightbulb in your menu bar.
 
 ## Get lit, professionally
 
 1. Open your usual camera preview on your main display. Click the bulb and check which displays are selected. SpareBeams starts with the lights off and selects external displays other than your main one by default.
-2. Choose **Turn Lights On**. Drag the slider on the highest lit screen. Try **5600K** by a window or **4500K** in the evening. Use the arrow keys on a focused panel for 50K steps. Your face gets the deciding vote.
-3. Adjust brightness in the bulb menu. It changes the color drawn on screen. Your monitor's backlight is still up to you.
+2. Choose **Turn Lights On**. Drag the color temperature slider on your topmost lit screen. Try **5600K** by a window or **4500K** in the evening. Use the arrow keys on a focused panel for 50K steps. Your face gets the deciding vote.
+3. Adjust brightness in the bulb menu. It dims the color drawn on screen. Your monitor's backlight is still up to you.
 4. Use **⌘Tab** to bring another app forward. Click any exposed part of a panel to bring it back, or choose **Bring Lights Forward** if your inbox has eaten the entire screen.
 5. Press **Esc** with a light panel focused or use the bulb menu to switch everything off.
 
@@ -28,7 +28,7 @@ Nothing. SpareBeams draws solid colors. It doesn't capture your screen, camera o
 
 ## Build it yourself
 
-With Apple's Command Line Tools installed, unpack the source ZIP. From the source directory run
+If you need Apple's Command Line Tools, run `xcode-select --install` in Terminal and finish the installation. Unpack the source ZIP, then run these commands in Terminal from the unpacked folder.
 
 ```sh
 ./build.sh
@@ -41,6 +41,6 @@ The script builds both CPU architectures locally and signs the app with an ad ho
 
 Here's a prompt to give your AI of choice.
 
-> Build a macOS 13+ menu bar app in Swift and AppKit that turns selected monitors into video call lights. Start with the lights off. Leave the main display free by default. Use ordinary borderless windows so I can switch to Mail, then click the light back into place. Give me a live 2700–6500K slider on the highest lit screen, brightness controls, local preferences, and a way to bring covered lights forward. Handle unplugged displays and make Escape work when a panel is focused. Sandbox it. Use no network, camera, microphone, screen capture, global keyboard hooks or external packages. Include a local universal build script and explain how I can check the permissions.
+> Build a macOS 13+ menu bar app in Swift and AppKit that turns selected monitors into video call lights. Start with the lights off. Leave the main display free by default. Use ordinary borderless windows so I can switch to Mail, then click the light back into place. Give me a live 2700–6500K slider on the topmost lit screen, brightness controls, local preferences, and a way to bring covered lights forward. Handle unplugged displays and make Escape work when a panel is focused. Sandbox it. Use no network, camera, microphone, screen capture, global keyboard hooks or external packages. Include a local universal build script and explain how I can check the permissions.
 
 If you've only got one monitor and you're considering buying a second one to use this app, I have some exciting news about lamps.
