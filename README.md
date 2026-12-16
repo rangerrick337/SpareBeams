@@ -8,6 +8,10 @@ A perfectly good light was $20. It came with one more cord to hang behind the de
 
 Then I added a slider. We're dangerously close to a product.
 
+![SpareBeams turns three monitors into soft lights around a video call.](SpareBeams.gif)
+
+[Watch the 20-second demo](https://github.com/rangerrick337/SpareBeams/releases/download/v1.0.0/SpareBeams.mp4) · [Animation source](demo.py)
+
 ## Get it
 
 **Source only (no prebuilt `.app` or `.dmg`).** Requires macOS 13 Ventura or later on Apple silicon or Intel. [Download the source](https://github.com/rangerrick337/SpareBeams/archive/refs/heads/main.zip) and follow the [build instructions](#build-it-yourself). Once it's running, look for the lightbulb in your menu bar.
